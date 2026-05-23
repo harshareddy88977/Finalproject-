@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Harsha Store - Final Project</title>
+
+    <style>
+
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            scroll-behavior:smooth;
+        }
+
+        body{
+            font-family:'Poppins',sans-serif;
+            background:#f5f7ff;
+            overflow-x:hidden;
+        }
+
+        /* NAVBAR */
+
+        nav{
+            width:100%;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            padding:18px 8%;
+            position:fixed;
+            top:0;
+            z-index:1000;
+            background:rgba(255,255,255,0.1);
+            backdrop-filter:blur(12px);
+            box-shadow:0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        nav h1{
+            color:white;
+            font-size:32px;
+            font-weight:700;
+        }
+
+        nav input{
+            padding:12px 18px;
+            border:none;
+            border-radius:30px;
+            outline:none;
+            width:260px;
+            background:white;
+            box-shadow:0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        /* HERO SECTION */
+
+        .hero{
+            height:100vh;
+            background:linear-gradient(135deg,#667eea,#764ba2);
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            text-align:center;
+            padding:20px;
+            position:relative;
+            overflow:hidden;
+        }
+
+        .hero::before{
+            content:'';
+            position:absolute;
+            width:500px;
+            height:500px;
+            background:rgba(255,255,255,0.1);
+            border-radius:50%;
+            top:-150px;
+            left:-100px;
+        }
+
+        .hero::after{
+            content:'';
+            position:absolute;
+            width:400px;
+            height:400px;
+            background:rgba(255,255,255,0.1);
+            border-radius:50%;
+            bottom:-120px;
+            right:-100px;
+        }
+
+        .hero-content{
+            position:relative;
+            z-index:2;
+            color:white;
+            animation:fadeIn 1.5s ease;
+        }
+
+        .hero-content h2{
+            font-size:65px;
+            margin-bottom:20px;
+            font-weight:700;
+        }
+
+        .hero-content p{
+            font-size:22px;
+            margin-bottom:30px;
+        }
+
+        .hero-content button{
+            padding:14px 35px;
+            border:none;
+            border-radius:40px;
+            background:white;
+            color:#667eea;
+            font-size:17px;
+            font-weight:600;
+            cursor:pointer;
+            transition:0.4s;
+            box-shadow:0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .hero-content button:hover{
+            transform:translateY(-5px) scale(1.05);
+        }
+
+        /* SECTION */
+
+        .container{
+            max-width:1200px;
+            margin:auto;
+            padding:80px 20px;
+        }
+
+        .title{
+            text-align:center;
+            margin-bottom:50px;
+        }
+
+        .title h2{
+            font-size:42px;
+            color:#333;
+            position:relative;
+            display:inline-block;
+        }
+
+        .title h2::after{
+            content:'';
+            width:60%;
+            height:4px;
+            background:#667eea;
+            position:absolute;
+            left:20%;
+            bottom:-10px;
+            border-radius:10px;
+        }
+
+        /* PRODUCTS */
+
+        .products{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(270px,1fr));
+            gap:30px;
+        }
+
+        .product{
+            background:white;
+            border-radius:20px;
+            overflow:hidden;
+            transition:0.4s;
+            box-shadow:0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .product:hover{
+            transform:translateY(-12px);
+            box-shadow:0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        .product img{
+            width:100%;
+            height:260px;
+            object-fit:cover;
+        }
+
+        .product-info{
+            padding:25px;
+            text-align:center;
+        }
+
+        .product-info h3{
+            font-size:24px;
+            margin-bottom:10px;
+            color:#333;
+        }
+
+        .product-info p{
+            color:#777;
+            margin-bottom:20px;
+            font-size:18px;
+        }
+
+        .product-info button{
+            padding:12px 25px;
+            border:none;
+            background:linear-gradient(135deg,#667eea,#764ba2);
+            color:white;
+            border-radius:30px;
+            cursor:pointer;
+            transition:0.3s;
+            font-size:15px;
+            font-weight:600;
+        }
+
+        .product-info button:hover{
+            transform:scale(1.05);
+        }
+
+        /* CART */
+
+        .cart{
+            position:fixed;
+            bottom:25px;
+            right:25px;
+            background:linear-gradient(135deg,#667eea,#764ba2);
+            color:white;
+            padding:18px 25px;
+            border-radius:50px;
+            font-size:18px;
+            box-shadow:0 10px 25px rgba(0,0,0,0.2);
+            z-index:1000;
+        }
+
+        /* FOOTER */
+
+        footer{
+            background:#111827;
+            color:white;
+            text-align:center;
+            padding:25px;
+            margin-top:50px;
+        }
+
+        footer p{
+            font-size:16px;
+            letter-spacing:1px;
+        }
+
+        /* ANIMATION */
+
+        @keyframes fadeIn{
+
+            from{
+                opacity:0;
+                transform:translateY(40px);
+            }
+
+            to{
+                opacity:1;
+                transform:translateY(0);
+            }
+
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width:768px){
+
+            nav{
+                flex-direction:column;
+                gap:15px;
+            }
+
+            nav input{
+                width:100%;
+            }
+
+            .hero-content h2{
+                font-size:40px;
+            }
+
+            .hero-content p{
+                font-size:18px;
+            }
+
+            .title h2{
+                font-size:32px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav>
+
+        <h1>Harsha Store</h1>
+
+        <input type="text" id="search" placeholder="Search Products..." onkeyup="searchProducts()">
+
+    </nav>
+
+    <!-- HERO SECTION -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <h2>Modern E-Commerce Website</h2>
+
+            <p>Final Internship Project Using HTML, CSS & JavaScript</p>
+
+            <button onclick="showMessage()">Shop Now</button>
+
+        </div>
+
+    </section>
+
+    <!-- PRODUCTS -->
+
+    <section class="container">
+
+        <div class="title">
+
+            <h2>Featured Products</h2>
+
+        </div>
+
+        <div class="products">
+
+            <!-- PRODUCT 1 -->
+
+            <div class="product">
+
+                <img src="15 ip.png" alt="product">
+
+                <div class="product-info">
+
+                    <h3>iPhone 15</h3>
+
+                    <p>₹79,999</p>
+
+                    <button onclick="addToCart()">Add To Cart</button>
+
+                </div>
+
+            </div>
+
+            <!-- PRODUCT 2 -->
+
+            <div class="product">
+
+                <img src="air.png" alt="product">
+
+                <div class="product-info">
+
+                    <h3>MacBook Pro</h3>
+
+                    <p>₹1,49,999</p>
+
+                    <button onclick="addToCart()">Add To Cart</button>
+
+                </div>
+
+            </div>
+
+            <!-- PRODUCT 3 -->
+
+            <div class="product">
+
+                <img src="smart.png" alt="product">
+
+                <div class="product-info">
+
+                    <h3>Smart Watch</h3>
+
+                    <p>₹9,999</p>
+
+                    <button onclick="addToCart()">Add To Cart</button>
+
+                </div>
+
+            </div>
+
+            <!-- PRODUCT 4 -->
+
+            <div class="product">
+
+                <img src="headphones.png" alt="product">
+
+                <div class="product-info">
+
+                    <h3>Headphones</h3>
+
+                    <p>₹4,999</p>
+
+                    <button onclick="addToCart()">Add To Cart</button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- CART -->
+
+    <div class="cart">
+
+        Cart Items: <span id="cartCount">0</span>
+
+    </div>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>© 2026 Harsha Store | Final Internship Project</p>
+
+    </footer>
+
+    <script>
+
+        // HERO BUTTON
+
+        function showMessage(){
+
+            alert("Welcome to Harsha Store!");
+
+        }
+
+        // ADD TO CART
+
+        let count = 0;
+
+        function addToCart(){
+
+            count++;
+
+            document.getElementById("cartCount").innerText = count;
+
+        }
+
+        // SEARCH PRODUCTS
+
+        function searchProducts(){
+
+            let input = document.getElementById("search").value.toLowerCase();
+
+            let products = document.querySelectorAll(".product");
+
+            products.forEach(product => {
+
+                let text = product.innerText.toLowerCase();
+
+                if(text.includes(input)){
+
+                    product.style.display = "block";
+
+                }
+
+                else{
+
+                    product.style.display = "none";
+
+                }
+
+            });
+
+        }
+
+    </script>
+
+</body>
+</html>
